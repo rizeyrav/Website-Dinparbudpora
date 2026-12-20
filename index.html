@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinparbudpora — Portal Informasi Publik &amp; Hub Integrasi Aplikasi SPBE</title>
+  <meta name="description" content="Mockup desain website informasi pemerintahan dan hub integrasi aplikasi bidang Pariwisata, Kebudayaan, Kepemudaan, dan Olahraga." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Utility Gov Topbar -->
+  <div class="gov-topbar">
+    <div class="container gov-topbar__inner">
+      <div class="gov-topbar__identity">
+        <span class="gov-badge-dot" aria-hidden="true"></span>
+        <span data-i18n="govLabel">Pemerintah Daerah • Portal Resmi SPBE Terintegrasi</span>
+        <span class="gov-topbar__domain">dinparbudpora.nusantarakab.go.id</span>
+      </div>
+      <div class="gov-topbar__actions">
+        <a href="#ppid" class="topbar-link">PPID</a>
+        <a href="#satu-data" class="topbar-link">Satu Data</a>
+        <button type="button" class="topbar-link" id="openAspirasiBtn" style="background:none;border:none;">SP4N-LAPOR! &amp; Mitra API</button>
+        <button type="button" class="topbar-btn" id="toggleA11yBtn" aria-expanded="false" aria-controls="a11yPanel">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 9h16M12 9v11m-4 0 2-6m4 6-2-6"/></svg>
+          <span>Aksesibilitas</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Pilih Bahasa">
+          <button type="button" class="is-active" data-lang="id">ID</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="topbar-btn topbar-btn--sso" id="topSsoBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Login SSO</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility Panel (SPBE Ramah Disabilitas) -->
+  <div class="a11y-panel" id="a11yPanel" hidden>
+    <div class="container a11y-panel__inner">
+      <div style="font-size:12px;font-weight:700;">Panel Aksesibilitas Ramah Disabilitas (Standar WCAG &amp; SPBE)</div>
+      <div class="a11y-panel__controls">
+        <button type="button" class="a11y-chip" data-a11y="font-plus">Perbesar Teks (A+)</button>
+        <button type="button" class="a11y-chip" data-a11y="contrast">Kontras Tinggi</button>
+        <button type="button" class="a11y-chip" data-a11y="grayscale">Mode Monokrom</button>
+        <button type="button" class="a11y-chip" data-a11y="links">Garis Bawahi Tautan</button>
+        <button type="button" class="a11y-chip" data-a11y="reset">Reset Default</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand">
+        <div class="brand__emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+            <path d="M12 2v7m0 6v7M3 7l6 3.5M15 13.5L21 17M21 7l-6 3.5M9 13.5L3 17"/>
+          </svg>
+        </div>
+        <div class="brand__text">
+          <span class="brand__title">DINPARBUDPORA</span>
+          <span class="brand__subtitle">Pariwisata • Kebudayaan • Pemuda • Olahraga</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="#integrasi-aplikasi" class="nav-link is-active">Hub Aplikasi</a></li>
+          <li><a href="#arsitektur-spbe" class="nav-link">Arsitektur SPBE</a></li>
+          <li><a href="#bidang-urusan" class="nav-link">4 Bidang Urusan</a></li>
+          <li><a href="#satu-data" class="nav-link">Satu Data</a></li>
+          <li><a href="#berita-agenda" class="nav-link">Berita &amp; Agenda</a></li>
+          <li><a href="#ppid" class="nav-link">PPID &amp; Mitra</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" id="navSearchBtn" title="Cari cepat (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Cari Layanan</span>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" id="navLaunchSsoBtn">Gerbang SSO</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="hero__bg">
+        <img src="assets/images/hero-nusantara.jpg" alt="Panorama wisata budaya dan alam pesisir Nusantara" />
+      </div>
+      <div class="hero__pattern" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div>
+          <div class="hero__eyebrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="heroEyebrow">Portal Informasi &amp; Hub Integrasi Aplikasi SPBE</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span data-i18n="heroTitleStart">Sinergi Layanan Digital </span>
+            <span data-i18n="heroTitleAccent">Pariwisata, Budaya, Pemuda &amp; Olahraga</span>
+          </h1>
+
+          <p class="hero__desc" data-i18n="heroDesc">
+            Satu gerbang resmi informasi publik, pengajuan layanan masyarakat, dan integrasi aplikasi lintas sektor menuju tata kelola pemerintahan berbasis data yang transparan dan responsif.
+          </p>
+
+          <!-- Smart Hero Search -->
+          <div class="hero-search">
+            <div class="hero-search__box">
+              <svg class="hero-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                type="search"
+                id="heroSearchInput"
+                class="hero-search__input"
+                data-i18n-placeholder="searchPlaceholder"
+                placeholder="Cari aplikasi (SI-WISATA, E-SPORTA), destinasi wisata, jadwal GOR, cagar budaya, atau dokumen PPID..."
+                autocomplete="off"
+              />
+              <button type="button" class="btn btn--gold btn--sm" id="heroSearchActionBtn">Temukan</button>
+            </div>
+            <div class="hero-search__results" id="heroSearchResults" hidden></div>
+          </div>
+
+          <div class="hero-chips">
+            <span class="hero-chips__label">Akses Cepat:</span>
+            <button type="button" class="hero-chip" data-quick="app:si-wisata">E-Ticketing Wisata</button>
+            <button type="button" class="hero-chip" data-quick="sector:olahraga">Booking GOR &amp; Stadion</button>
+            <button type="button" class="hero-chip" data-quick="app:sim-budaya">Daftar Sanggar Seni</button>
+            <button type="button" class="hero-chip" data-quick="app:sida-pemuda">Wirausaha Muda</button>
+            <button type="button" class="hero-chip" data-quick="arch">Cek API SPBE</button>
+          </div>
+        </div>
+
+        <!-- Live SPBE Interoperability Card -->
+        <aside class="hero-status-card" aria-label="Status Integrasi SPBE Real-time">
+          <div class="hero-status-card__head">
+            <div>
+              <div style="font-size:12px;color:var(--text-inverse-muted);font-weight:600;">Monitor Hub Integrasi</div>
+              <div style="font-size:16px;font-weight:800;color:#fff;">SPBE API Gateway v2.4</div>
+            </div>
+            <span class="live-pill"><span class="live-pill__dot"></span> 8/8 TERHUBUNG</span>
+          </div>
+
+          <div class="hero-kpi-grid">
+            <div class="hero-kpi">
+              <div class="hero-kpi__val">99.93%</div>
+              <div class="hero-kpi__label">Ketersediaan Gateway</div>
+            </div>
+            <div class="hero-kpi">
+              <div class="hero-kpi__val">37 ms</div>
+              <div class="hero-kpi__label">Rata-rata Latensi API</div>
+            </div>
+          </div>
+
+          <div class="hero-sync-list">
+            <div class="hero-sync-item">
+              <span class="hero-sync-item__name">SISPARNAS Kemenparekraf</span>
+              <span class="hero-sync-item__meta">OK • 2m lalu</span>
+            </div>
+            <div class="hero-sync-item">
+              <span class="hero-sync-item__name">Dapobud Kemendikbudristek</span>
+              <span class="hero-sync-item__meta">OK • 5m lalu</span>
+            </div>
+            <div class="hero-sync-item">
+              <span class="hero-sync-item__name">OSS-RBA &amp; Satu Data Pemda</span>
+              <span class="hero-sync-item__meta">OK • Real-time</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="#integrasi-aplikasi" class="btn btn--gold btn--sm" style="flex:1;" data-i18n="btnExploreApps">Jelajahi Aplikasi Terintegrasi</a>
+            <a href="#arsitektur-spbe" class="btn btn--ghost-light btn--sm" data-i18n="btnViewArch">Arsitektur API</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4-Pillar Floating Anchor Cards -->
+    <div class="pillar-dock">
+      <div class="container">
+        <div class="pillar-grid">
+          <button type="button" class="pillar-card pillar-card--wisata" data-jump-sector="pariwisata">
+            <div class="pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <div>
+              <h2 class="pillar-card__title">Pariwisata &amp; Ekraf</h2>
+              <p class="pillar-card__sub">42 Destinasi, Desa Wisata &amp; Direktori 17 Subsektor Ekraf</p>
+              <span class="pillar-card__badge">SI-WISATA • SI-EKRAF →</span>
+            </div>
+          </button>
+
+          <button type="button" class="pillar-card pillar-card--budaya" data-jump-sector="kebudayaan">
+            <div class="pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>
+            </div>
+            <div>
+              <h2 class="pillar-card__title">Kebudayaan</h2>
+              <p class="pillar-card__sub">68 Cagar Budaya, 19 WBTB &amp; Nomor Induk Sanggar Seni</p>
+              <span class="pillar-card__badge">SIM-BUDAYA • Dapobud →</span>
+            </div>
+          </button>
+
+          <button type="button" class="pillar-card pillar-card--pemuda" data-jump-sector="kepemudaan">
+            <div class="pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h2 class="pillar-card__title">Kepemudaan</h2>
+              <p class="pillar-card__sub">56 OKP Aktif, Inkubasi Wirausaha Muda &amp; Creative Hub</p>
+              <span class="pillar-card__badge">SIDA-PEMUDA • e-KYC →</span>
+            </div>
+          </button>
+
+          <button type="button" class="pillar-card pillar-card--olahraga" data-jump-sector="olahraga">
+            <div class="pillar-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <div>
+              <h2 class="pillar-card__title">Keolahragaan</h2>
+              <p class="pillar-card__sub">Booking GOR/Stadion Online &amp; Bank Data 1.290 Atlet</p>
+              <span class="pillar-card__badge">E-SPORTA • DBON →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: App Integration Hub (SSO Gateway) -->
+    <section class="section" id="integrasi-aplikasi">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Ekosistem Digital • Single Sign-On</div>
+            <h2 class="section-title" data-i18n="appsSectionTitle">Ekosistem Aplikasi Terintegrasi (SSO Gateway)</h2>
+            <p class="section-subtitle" data-i18n="appsSectionSub">
+              Akses layanan digital publik, komunitas, hingga dasbor internal ASN melalui satu identitas masuk terpadu (Single Sign-On) yang terhubung dengan portal nasional.
+            </p>
+          </div>
+          <button type="button" class="btn btn--outline" id="openPartnerIntegrateBtn">
+            + Ajukan Integrasi Aplikasi Mitra
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="pill-group" role="tablist" aria-label="Filter Aplikasi menurut Bidang">
+            <button type="button" class="pill-btn is-active" data-app-sector="all">Semua Bidang (8)</button>
+            <button type="button" class="pill-btn" data-app-sector="pariwisata">Pariwisata &amp; Ekraf</button>
+            <button type="button" class="pill-btn" data-app-sector="kebudayaan">Kebudayaan</button>
+            <button type="button" class="pill-btn" data-app-sector="kepemudaan">Kepemudaan</button>
+            <button type="button" class="pill-btn" data-app-sector="olahraga">Olahraga</button>
+            <button type="button" class="pill-btn" data-app-sector="lintas">Lintas Sektor &amp; SPBE</button>
+          </div>
+
+          <select id="audienceFilter" class="select-input" aria-label="Filter Sasaran Pengguna">
+            <option value="all">Semua Pengguna (Publik, Mitra, ASN)</option>
+            <option value="publik">Khusus Masyarakat / Publik</option>
+            <option value="komunitas">Pelaku Usaha, Sanggar &amp; OKP</option>
+            <option value="asn">Internal ASN &amp; Pimpinan</option>
+          </select>
+        </div>
+
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: SPBE Interoperability Architecture Visualizer -->
+    <section class="section section--dark" id="arsitektur-spbe">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Interoperabilitas Sistem Pemerintahan</div>
+            <h2 class="section-title" data-i18n="archSectionTitle">Arsitektur Interoperabilitas &amp; Hub Data SPBE</h2>
+            <p class="section-subtitle" data-i18n="archSectionSub">
+              Visualisasi aliran pertukaran data real-time antara aplikasi sektoral Dinparbudpora, API Gateway Daerah, dan sistem kementerian/lembaga nasional.
+            </p>
+          </div>
+          <button type="button" class="btn btn--gold" id="runPingTestBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Simulasi Uji Handshake API</span>
+          </button>
+        </div>
+
+        <div class="arch-shell">
+          <div class="arch-toolbar">
+            <div style="font-size:13px;color:var(--text-inverse-muted);">
+              Klik salah satu node aplikasi atau sistem nasional untuk menelusuri jalur sinkronisasi &amp; contoh payload JSON.
+            </div>
+            <span class="live-pill" id="pingStatusPill"><span class="live-pill__dot"></span> GATEWAY HEALTHY • TLS 1.3</span>
+          </div>
+
+          <div class="arch-grid">
+            <!-- Col 1: Upstream Sector Apps -->
+            <div class="arch-col" id="archUpstreamCol">
+              <div class="arch-col__heading">1. Aplikasi Sektoral (Produsen Data)</div>
+            </div>
+
+            <!-- Col 2: Central Gateway & SSO -->
+            <div class="arch-gateway-hub">
+              <div>
+                <div class="arch-col__heading" style="color:#6ee7b7;">2. Hub Integrasi Dinparbudpora</div>
+                <h3 style="color:#fff;font-size:18px;margin-bottom:6px;">SPBE Service Bus &amp; SSO</h3>
+                <p style="font-size:12px;color:var(--text-inverse-muted);">
+                  Mengelola autentikasi tunggal, validasi skema data, rate limiting, serta audit log lintas perangkat daerah.
+                </p>
+              </div>
+              <div class="arch-hub-layer">
+                <h4>Identitas Tunggal (SSO / OAuth 2.0)</h4>
+                <p>NIK Dukcapil • NIB OSS • NIP ASN Digital • BSrE</p>
+              </div>
+              <div class="arch-hub-layer">
+                <h4>API Gateway &amp; Message Broker</h4>
+                <p>REST JSON / Webhook • Enkripsi End-to-End</p>
+              </div>
+              <div class="arch-hub-layer">
+                <h4>Staging Satu Data Sektoral</h4>
+                <p>Standardisasi metadata CKAN &amp; SDMX Otomatis</p>
+              </div>
+            </div>
+
+            <!-- Col 3: Downstream National / Pemda Systems -->
+            <div class="arch-col" id="archDownstreamCol">
+              <div class="arch-col__heading">3. Sistem Nasional &amp; Lintas OPD</div>
+            </div>
+          </div>
+
+          <!-- Payload & Connection Inspector -->
+          <div class="arch-inspector" id="archInspector">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+                <span class="badge badge--online" id="inspectorBadge">Terhubung</span>
+                <h3 id="inspectorTitle" style="color:#fff;font-size:17px;">SI-WISATA &amp; SI-EKRAF</h3>
+              </div>
+              <p id="inspectorDesc" style="font-size:13px;color:var(--text-inverse-muted);margin-bottom:12px;">
+                Protokol: REST API JSON + QRIS ISO-20022 • Frekuensi: Real-time Event Stream
+              </p>
+              <div style="font-size:12px;color:var(--gold-400);font-weight:700;margin-bottom:6px;">Simpul Tujuan Terhubung:</div>
+              <div id="inspectorTargets" class="pill-group"></div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-family:var(--font-mono);color:var(--text-inverse-muted);margin-bottom:6px;">CONTOH PAYLOAD PERTUKARAN DATA (JSON)</div>
+              <pre class="arch-code" id="inspectorCode"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4 Bidang Urusan Interactive Showcase -->
+    <section class="section" id="bidang-urusan">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Informasi &amp; Layanan Publik Terbuka</div>
+            <h2 class="section-title" data-i18n="sectorSectionTitle">Layanan &amp; Informasi 4 Bidang Urusan</h2>
+            <p class="section-subtitle" data-i18n="sectorSectionSub">
+              Jelajahi data langsung yang tersinkronisasi otomatis dari masing-masing aplikasi operasional bidang urusan.
+            </p>
+          </div>
+        </div>
+
+        <div class="sector-tabs" role="tablist" aria-label="Pilih Bidang Urusan">
+          <button type="button" class="sector-tab is-active" data-sector-tab="pariwisata">
+            <span class="pillar-card__icon" style="width:36px;height:36px;background:var(--wisata-100);color:var(--wisata-600);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <div>
+              <div class="sector-tab__title">Pariwisata &amp; Ekraf</div>
+              <div class="sector-tab__sub">Destinasi &amp; E-Tiket</div>
+            </div>
+          </button>
+
+          <button type="button" class="sector-tab" data-sector-tab="kebudayaan">
+            <span class="pillar-card__icon" style="width:36px;height:36px;background:var(--budaya-100);color:var(--budaya-600);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg>
+            </span>
+            <div>
+              <div class="sector-tab__title">Kebudayaan</div>
+              <div class="sector-tab__sub">Cagar, WBTB &amp; Sanggar</div>
+            </div>
+          </button>
+
+          <button type="button" class="sector-tab" data-sector-tab="kepemudaan">
+            <span class="pillar-card__icon" style="width:36px;height:36px;background:var(--pemuda-100);color:var(--pemuda-600);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </span>
+            <div>
+              <div class="sector-tab__title">Kepemudaan</div>
+              <div class="sector-tab__sub">OKP &amp; Wirausaha Muda</div>
+            </div>
+          </button>
+
+          <button type="button" class="sector-tab" data-sector-tab="olahraga">
+            <span class="pillar-card__icon" style="width:36px;height:36px;background:var(--olahraga-100);color:var(--olahraga-600);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/><path d="M4 22h16M12 15v7"/></svg>
+            </span>
+            <div>
+              <div class="sector-tab__title">Keolahragaan</div>
+              <div class="sector-tab__sub">Booking GOR &amp; Atlet</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="sector-showcase" id="sectorShowcase"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Satu Data Dashboard -->
+    <section class="section section--alt" id="satu-data">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Analitik Lintas Bidang</div>
+            <h2 class="section-title" data-i18n="dataSectionTitle">Satu Data Dinparbudpora (Analitik Real-Time)</h2>
+            <p class="section-subtitle" data-i18n="dataSectionSub">
+              Indikator kinerja utama lintas bidang yang diagregasi otomatis dari transaksi layanan masyarakat dan pelaporan mitra.
+            </p>
+          </div>
+          <div class="pill-group" role="group" aria-label="Pilih Tahun Data">
+            <button type="button" class="pill-btn is-active" data-year="2026">Tahun 2026 (Berjalan)</button>
+            <button type="button" class="pill-btn" data-year="2025">Tahun 2025</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip" id="kpiStrip"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h3 style="font-size:16px;">Tren Kunjungan Wisatawan (Semester II)</h3>
+                <p style="font-size:12px;color:var(--text-muted);">Sumber: Agregasi E-Ticketing SI-WISATA &amp; Okupansi Hotel</p>
+              </div>
+              <span class="badge badge--wisata">Live Sync</span>
+            </div>
+            <div class="bar-chart" id="visitsBarChart"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card__head">
+              <div>
+                <h3 style="font-size:16px;">Distribusi Transaksi API Per Bidang</h3>
+                <p style="font-size:12px;color:var(--text-muted);">Proporsi trafik layanan digital warga &amp; mitra</p>
+              </div>
+              <span class="badge badge--spbe">SPBE v2.4</span>
+            </div>
+            <div class="donut-wrap" id="integrationDonut"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Berita & Agenda Terpadu -->
+    <section class="section" id="berita-agenda">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Publikasi &amp; Kalender Daerah</div>
+            <h2 class="section-title" data-i18n="newsSectionTitle">Berita Terkini &amp; Agenda Terpadu</h2>
+          </div>
+          <div class="pill-group">
+            <button type="button" class="pill-btn is-active" data-news-filter="all">Semua</button>
+            <button type="button" class="pill-btn" data-news-filter="pariwisata">Pariwisata</button>
+            <button type="button" class="pill-btn" data-news-filter="kebudayaan">Kebudayaan</button>
+            <button type="button" class="pill-btn" data-news-filter="kepemudaan">Kepemudaan</button>
+            <button type="button" class="pill-btn" data-news-filter="olahraga">Olahraga</button>
+          </div>
+        </div>
+
+        <div class="news-layout">
+          <div class="news-grid" id="newsGrid"></div>
+
+          <aside class="agenda-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h3 style="font-size:17px;">Kalender Event &amp; Agenda</h3>
+              <span class="badge badge--neutral">Terjadwal</span>
+            </div>
+            <div class="agenda-list" id="agendaList"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: PPID & Pengajuan Integrasi / Aspirasi -->
+    <section class="section section--alt" id="ppid">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Keterbukaan Informasi &amp; Kolaborasi</div>
+            <h2 class="section-title" data-i18n="ppidSectionTitle">Transparansi Informasi Publik (PPID) &amp; Kemitraan</h2>
+          </div>
+        </div>
+
+        <div class="ppid-grid">
+          <div>
+            <h3 style="font-size:17px;margin-bottom:14px;">Dokumen Publik, Regulasi &amp; Standar Teknis SPBE</h3>
+            <div class="doc-list" id="docList"></div>
+          </div>
+
+          <div class="cta-box">
+            <div>
+              <span class="badge" style="background:rgba(227,173,78,0.2);color:var(--gold-400);margin-bottom:12px;">Kolaborasi Ekosistem &amp; Pengaduan</span>
+              <h3>Integrasikan Aplikasi Mitra atau Sampaikan Aspirasi Layanan</h3>
+              <p style="font-size:13px;color:var(--text-inverse-muted);margin-top:10px;line-height:1.6;">
+                Pengelola destinasi wisata, sanggar budaya, pengelola venue olahraga, atau perangkat daerah dapat mengajukan akses sandbox API / integrasi SSO, sementara warga dapat menyampaikan pengaduan terhubung SP4N-LAPOR!.
+              </p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--gold" id="ctaIntegrateBtn">Ajukan Integrasi / Aspirasi</button>
+              <button type="button" class="btn btn--ghost-light" id="ctaMaklumatBtn">Lihat Maklumat Pelayanan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div class="brand__emblem" style="width:38px;height:38px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div>
+              <div style="color:#fff;font-weight:800;font-size:15px;">DINPARBUDPORA</div>
+              <div style="font-size:11px;color:var(--gold-400);">Portal Informasi &amp; Integrasi Aplikasi</div>
+            </div>
+          </div>
+          <p style="font-size:12px;line-height:1.65;margin-bottom:12px;">
+            Jl. Merdeka Nusantara No. 18, Kompleks Perkantoran Pemerintah Daerah.<br />
+            Telp: (021) 555-0194 • Email: layanan@dinparbudpora.nusantarakab.go.id
+          </p>
+          <span class="live-pill"><span class="live-pill__dot"></span> Jam Layanan Digital: 24/7 • Kantor: 08.00–16.00 WIB</span>
+        </div>
+
+        <div>
+          <h4>Bidang Urusan</h4>
+          <ul class="footer-links">
+            <li><a href="#bidang-urusan" data-footer-sector="pariwisata">Bidang Pariwisata &amp; Ekraf</a></li>
+            <li><a href="#bidang-urusan" data-footer-sector="kebudayaan">Bidang Kebudayaan &amp; Cagar</a></li>
+            <li><a href="#bidang-urusan" data-footer-sector="kepemudaan">Bidang Kepemudaan &amp; OKP</a></li>
+            <li><a href="#bidang-urusan" data-footer-sector="olahraga">Bidang Keolahragaan &amp; Sarpras</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Aplikasi Terintegrasi</h4>
+          <ul class="footer-links">
+            <li><a href="#integrasi-aplikasi">SI-WISATA &amp; E-Ticketing</a></li>
+            <li><a href="#integrasi-aplikasi">SIM-BUDAYA &amp; Dapobud</a></li>
+            <li><a href="#integrasi-aplikasi">SIDA-PEMUDA &amp; Creative Hub</a></li>
+            <li><a href="#integrasi-aplikasi">E-SPORTA &amp; Dashboard SPBE</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Tautan Nasional &amp; Tata Kelola</h4>
+          <ul class="footer-links">
+            <li><a href="#arsitektur-spbe">Dokumentasi API &amp; Interoperabilitas</a></li>
+            <li><a href="#satu-data">Portal Satu Data Indonesia</a></li>
+            <li><a href="#ppid">PPID Pembantu &amp; SAKIP</a></li>
+            <li><a href="#ppid">Kanal SP4N-LAPOR! Nasional</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Dinas Pariwisata, Kebudayaan, Kepemudaan dan Olahraga — Mockup Desain Portal Informasi &amp; Integrasi SPBE.</span>
+        <span>Standar Desain Sistem Pemerintahan Berbasis Elektronik (SPBE)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <div class="mobile-drawer__panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <strong>Menu Navigasi</strong>
+        <button type="button" class="modal__close" id="closeMobileDrawerBtn" aria-label="Tutup menu">✕</button>
+      </div>
+      <a href="#integrasi-aplikasi" class="nav-link">Hub Aplikasi Terintegrasi</a>
+      <a href="#arsitektur-spbe" class="nav-link">Arsitektur SPBE</a>
+      <a href="#bidang-urusan" class="nav-link">Layanan 4 Bidang</a>
+      <a href="#satu-data" class="nav-link">Satu Data Analitik</a>
+      <a href="#berita-agenda" class="nav-link">Berita &amp; Agenda</a>
+      <a href="#ppid" class="nav-link">PPID &amp; Mitra API</a>
+      <button type="button" class="btn btn--primary" id="mobileSsoBtn" style="margin-top:8px;">Masuk Gerbang SSO</button>
+    </div>
+  </div>
+
+  <!-- Shared Modal Dialog -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <div id="modalEyebrow" style="font-size:11px;font-family:var(--font-mono);color:var(--civic-600);font-weight:700;"></div>
+          <h2 id="modalTitle" style="font-size:18px;"></h2>
+        </div>
+        <button type="button" class="modal__close" id="modalCloseBtn" aria-label="Tutup dialog">✕</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <script defer src="scripts/data.js"></script>
+  <script defer src="scripts/app.js"></script>
+</body>
+</html>

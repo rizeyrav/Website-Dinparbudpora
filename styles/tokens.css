@@ -1,0 +1,125 @@
+/* ==========================================================================
+   DINPARBUDPORA — Design System Tokens
+   Tropical Civic Heritage & Modern GovTech (SPBE) Aesthetic
+   ========================================================================== */
+
+:root {
+  /* Core Brand & Civic Authority Palette */
+  --civic-950: #041b22;
+  --civic-900: #072630;
+  --civic-800: #0b3b49;
+  --civic-700: #0f4c5c;
+  --civic-600: #146375;
+  --civic-500: #1b7f94;
+  --civic-100: #e6f4f7;
+  --civic-50: #f2fafc;
+
+  /* Heritage Gold / Amber Accent */
+  --gold-700: #9a6514;
+  --gold-600: #b87b1e;
+  --gold-500: #d1932e;
+  --gold-400: #e3ad4e;
+  --gold-100: #fdf5e4;
+  --gold-50: #fefaf2;
+
+  /* 4 Bidang Urusan Semantic Accents */
+  --wisata-600: #0891b2;
+  --wisata-100: #ecfeff;
+  --budaya-600: #b45309;
+  --budaya-100: #fef3c7;
+  --pemuda-600: #4f46e5;
+  --pemuda-100: #eef2ff;
+  --olahraga-600: #059669;
+  --olahraga-100: #ecfdf5;
+  --spbe-600: #0f4c5c;
+  --spbe-100: #e6f4f7;
+
+  /* Neutrals & Surfaces */
+  --bg-page: #f6f8fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-muted: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+  --text-inverse-muted: #cbd5e1;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Status Colors */
+  --status-online: #10b981;
+  --status-online-bg: #dcfce7;
+  --status-online-text: #166534;
+  --status-sync: #0284c7;
+  --status-sync-bg: #e0f2fe;
+  --status-warn: #d97706;
+  --status-warn-bg: #fef3c7;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Scale */
+  --fs-scale: 1;
+  --text-xs: calc(0.75rem * var(--fs-scale));
+  --text-sm: calc(0.875rem * var(--fs-scale));
+  --text-base: calc(1rem * var(--fs-scale));
+  --text-lg: calc(1.125rem * var(--fs-scale));
+  --text-xl: calc(1.25rem * var(--fs-scale));
+  --text-2xl: calc(1.5rem * var(--fs-scale));
+  --text-3xl: calc(1.875rem * var(--fs-scale));
+  --text-4xl: calc(2.5rem * var(--fs-scale));
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(7, 38, 48, 0.05);
+  --shadow-sm: 0 2px 8px rgba(7, 38, 48, 0.06), 0 1px 2px rgba(7, 38, 48, 0.04);
+  --shadow-md: 0 10px 25px -5px rgba(7, 38, 48, 0.08), 0 4px 10px -4px rgba(7, 38, 48, 0.04);
+  --shadow-lg: 0 20px 40px -10px rgba(7, 38, 48, 0.14);
+
+  /* Layout */
+  --container-max: 1280px;
+  --header-height: 74px;
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-smooth: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Accessibility Mode Overrides (SPBE Ramah Disabilitas) */
+html.a11y-large {
+  --fs-scale: 1.12;
+}
+
+html.a11y-xlarge {
+  --fs-scale: 1.24;
+}
+
+html.a11y-grayscale body {
+  filter: grayscale(100%);
+}
+
+html.a11y-contrast {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --text-muted: #1f2937;
+  --border-subtle: #111827;
+  --border-strong: #000000;
+  --civic-800: #000000;
+  --civic-700: #002b36;
+}
+
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
